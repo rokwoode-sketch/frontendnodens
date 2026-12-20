@@ -151,7 +151,7 @@ export default function Footer() {
           <p className="text-white/55 text-xs">{t.footer.copyright}</p>
           <div className="flex gap-6">
             <Link to="/contact" className="text-white/55 hover:text-white text-xs transition-colors">{t.footer.terms}</Link>
-            <Link to="/contact" className="text-white/55 hover:text-white text-xs transition-colors">{t.footer.privacy}</Link>
+            <Link to="/privacy-policy" className="text-white/55 hover:text-white text-xs transition-colors">{t.footer.privacy}</Link>
             <Link to="/contact" className="text-white/55 hover:text-white text-xs transition-colors">{t.footer.cookies}</Link>
           </div>
           <p className="text-white/50 text-xs">{t.footer.medical}</p>

@@ -342,7 +342,7 @@ const en = {
     followUs: 'Follow Us',
     copyright: '© NodensCare. All rights reserved.',
     terms: 'Terms of Service',
-    privacy: 'Privacy & Data Protection',
+    privacy: 'Privacy Policy',
     cookies: 'Cookie Policy',
     medical: 'Medical Notice: Clinical imagery for adult educational use only.',
     categories: {

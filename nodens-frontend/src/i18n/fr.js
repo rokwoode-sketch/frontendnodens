@@ -327,7 +327,7 @@ const fr = {
     followUs: 'Suivez-Nous',
     copyright: '© NodensCare. Tous droits réservés.',
     terms: 'Conditions d\'Utilisation',
-    privacy: 'Confidentialité & Protection des Données',
+    privacy: 'Politique de Confidentialité',
     cookies: 'Politique de Cookies',
     medical: 'Avis Médical : Images cliniques à usage éducatif pour adultes uniquement.',
     categories: { plasticSurgery: 'Chirurgie Esthétique', dental: 'Dentaire', hair: 'Greffe de Cheveux', company: 'Entreprise' },

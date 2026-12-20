@@ -310,7 +310,7 @@ const es = {
     followUs: 'Síguenos',
     copyright: '© NodensCare. Todos los derechos reservados.',
     terms: 'Términos de Servicio',
-    privacy: 'Privacidad y Protección de Datos',
+    privacy: 'Política de Privacidad',
     cookies: 'Política de Cookies',
     medical: 'Aviso Médico: Imágenes clínicas solo para uso educativo de adultos.',
     categories: { plasticSurgery: 'Cirugía Plástica', dental: 'Dental', hair: 'Trasplante Capilar', company: 'Empresa' },

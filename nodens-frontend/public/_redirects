@@ -140,6 +140,7 @@
 /results                  /index.html   200
 /faq                      /index.html   200
 /contact                  /index.html   200
+/privacy-policy           /index.html   200
 /blog                     /index.html   200
 /blog/*                   /index.html   200
 
@@ -154,6 +155,7 @@
 /results/                 /results      301
 /faq/                     /faq          301
 /contact/                 /contact      301
+/privacy-policy/          /privacy-policy 301
 /blog/                    /blog         301
 
 # Spam, junk, and unknown legacy paths → real 404
