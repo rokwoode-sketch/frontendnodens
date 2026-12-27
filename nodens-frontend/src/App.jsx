@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 
 import { LanguageProvider } from './i18n/LanguageContext';
@@ -94,13 +94,13 @@ function AppInner() {
   );
 }
 
-export default function App() {
+export default function App({ lang, t, Router, routerProps }) {
   return (
     <HelmetProvider>
-      <LanguageProvider>
-        <BrowserRouter>
+      <LanguageProvider lang={lang} t={t}>
+        <Router {...routerProps}>
           <AppInner />
-        </BrowserRouter>
+        </Router>
       </LanguageProvider>
     </HelmetProvider>
   );

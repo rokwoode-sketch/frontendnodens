@@ -9,7 +9,7 @@ const metrics = [
 ];
 
 function CountUp({ target, suffix, active, duration = 1800 }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
   useEffect(() => {
     if (!active) return;
     let start = null;

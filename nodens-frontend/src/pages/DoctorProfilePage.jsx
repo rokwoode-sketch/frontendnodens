@@ -1,4 +1,7 @@
 import PageMeta from '../components/PageMeta';
+import { JsonLd } from '../components/StructuredData';
+import { breadcrumbNode } from '../lib/schema';
+import { absoluteUrl } from '../i18n/locale';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, GraduationCap, CheckCircle } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -28,7 +31,25 @@ export default function DoctorProfilePage() {
 
   return (
     <>
-      <PageMeta title={`${d.name} | ${d.title} — NodensCare Istanbul`} description={d.intro} />
+      <PageMeta title={`${d.name} | ${d.title} — NodensCare Istanbul`} description={d.intro} type="profile" />
+      <JsonLd
+        graph={[
+          breadcrumbNode(lang, t.nav.home, [
+            { name: t.nav.ourDoctors, path: '/doctors' },
+            { name: d.name, path: `/doctors/${slug}` },
+          ]),
+          {
+            '@type': 'Person',
+            name: d.name,
+            jobTitle: d.title,
+            description: d.intro,
+            image: doctor.image,
+            url: absoluteUrl(lang, `/doctors/${slug}`),
+            affiliation: d.affiliation.split(' · ').map((name) => ({ '@type': 'Organization', name })),
+            knowsAbout: d.expertise,
+          },
+        ]}
+      />
 
       <PageHeader
         title={d.name}

@@ -287,7 +287,7 @@ export const posts = [
       },
       fr: {
         title: 'Chirurgie Esthétique à Istanbul : Rhinoplastie, BBL et Guide 2026',
-        meta_title: 'Chirurgie Esthétique Istanbul | Rhinoplastie, BBL — NodensCare',
+        meta_title: 'Chirurgie Esthétique à Istanbul : Guide Patient — NodensCare',
         meta_description: 'Guide expert sur la chirurgie esthétique à Istanbul : rhinoplastie dès 3 500 €, BBL, lifting. Hôpitaux JCI, planification 3D, chirurgie supervisée par des professeurs.',
         excerpt: 'Guide complet de la chirurgie esthétique à Istanbul — rhinoplastie, liposuccion 360, BBL, lifting. Coûts, protocoles de sécurité et planification 3D.',
         content: [
@@ -347,7 +347,7 @@ export const posts = [
       },
       es: {
         title: 'Cirugía Plástica en Estambul: Rinoplastia, BBL y Guía Estética 2026',
-        meta_title: 'Cirugía Plástica Estambul | Rinoplastia, BBL — NodensCare',
+        meta_title: 'Cirugía Plástica en Estambul: Guía del Paciente — NodensCare',
         meta_description: 'Guía experta de cirugía plástica en Estambul: rinoplastia desde 3.500 €, BBL, lifting. Hospitales JCI, planificación 3D, cirugía dirigida por profesores.',
         excerpt: 'Guía completa de cirugía estética en Estambul — rinoplastia, liposucción 360, BBL, lifting. Costos, protocolos de seguridad y planificación 3D.',
         content: [

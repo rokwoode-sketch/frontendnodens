@@ -1,4 +1,5 @@
 import PageMeta from '../components/PageMeta';
+import { ServiceSchema } from '../components/StructuredData';
 import { Link } from 'react-router-dom';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -26,6 +27,7 @@ export default function HairTransplantPage() {
   return (
     <>
       <PageMeta title={p.metaTitle} description={p.metaDescription} />
+      <ServiceSchema page={p} path="/hair-transplant" items={h.techniques} faqs={h.faqsGlobal} />
 
       <ProcedurePageHero pageKey="hair" image={siteImages.hairHero}>
         <div className="flex flex-wrap gap-4 mb-10">

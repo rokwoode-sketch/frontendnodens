@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import PageMeta from '../components/PageMeta';
+import { JsonLd } from '../components/StructuredData';
+import { ORGANIZATION_ID, breadcrumbNode, faqNode, toAbsolute } from '../lib/schema';
+import { absoluteUrl } from '../i18n/locale';
 import { ChevronRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getStaticPost } from '../data/blogPosts';
@@ -162,36 +164,31 @@ export default function BlogPostPage() {
 
   const categoryLink = categoryLinks[post.category] || '/';
   const categoryLabel = t.pages[categoryPages[post.category]]?.breadcrumb || post.category;
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: (post.faq || []).map(({ q, a }) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  };
-
   const articleSchema = {
-    '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.meta_description,
-    image: post.image_url?.startsWith('http') ? post.image_url : `https://www.nodenscare.com${post.image_url}`,
+    image: toAbsolute(post.image_url),
     datePublished: post.published_at,
-    author: { '@type': 'Organization', name: 'NodensCare' },
-    publisher: { '@type': 'Organization', name: 'NodensCare' },
+    inLanguage: lang,
+    mainEntityOfPage: absoluteUrl(lang, `/blog/${slug}`),
+    author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'NodensCare', url: absoluteUrl('en', '/') },
+    publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'NodensCare' },
   };
 
   return (
     <>
-      <PageMeta title={post.meta_title || post.title} description={post.meta_description} />
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-        {post.faq?.length > 0 && (
-          <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        )}
-      </Helmet>
+      <PageMeta title={post.meta_title || post.title} description={post.meta_description} image={post.image_url} type="article" />
+      <JsonLd
+        graph={[
+          articleSchema,
+          breadcrumbNode(lang, t.nav.home, [
+            { name: t.pages.blog.breadcrumb, path: '/blog' },
+            { name: post.title, path: `/blog/${slug}` },
+          ]),
+          faqNode(post.faq),
+        ]}
+      />
 
       <section className="pt-36 pb-12 md:pt-40 md:pb-14 bg-navy-950 border-b border-white/10 relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 blog-hero-sheen" aria-hidden="true" />

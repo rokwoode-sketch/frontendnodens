@@ -1,253 +1,56 @@
-import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../i18n/LanguageContext';
-import { siteImages } from '../data/siteImages';
-import { canonicalFor } from './PageMeta';
+import { SITE_URL, LANGS, absoluteUrl } from '../i18n/locale';
+import { SOCIAL_URLS } from '../data/socialLinks';
+import PageMeta from './PageMeta';
+import { JsonLd } from './StructuredData';
+import { ORGANIZATION_ID } from '../lib/schema';
 
-const BASE_URL = 'https://www.nodenscare.com';
-const LOGO = siteImages.logo;
-const PHONE = '+905546745516';
-const EMAIL = 'info@nodenscare.com';
-const ADDRESS = {
-  streetAddress: 'Karat 34, Yenibosna Merkez, Kat 11',
-  addressLocality: 'Bahçelievler',
-  addressRegion: 'İstanbul',
-  postalCode: '34100',
-  addressCountry: 'TR',
-};
-
-// ── Schema generators ────────────────────────────────────────────────────────
-
-const ORGANIZATION_ID = `${BASE_URL}/#organization`;
-
-const AGGREGATE_RATING = {
-  '@type': 'AggregateRating',
-  ratingValue: 4.9,
-  reviewCount: 1247,
-  bestRating: 5,
-  worstRating: 1,
-};
-
-function medicalOrganizationSchema(t) {
-  return {
-    '@type': 'MedicalOrganization',
-    '@id': ORGANIZATION_ID,
-    name: 'NodensCare',
-    alternateName: ['Nodens Care', 'NodénsCare'],
-    url: BASE_URL,
-    logo: { '@type': 'ImageObject', url: LOGO },
-    image: LOGO,
-    description: t.meta.description,
-    telephone: PHONE,
-    email: EMAIL,
-    address: {
-      '@type': 'PostalAddress',
-      ...ADDRESS,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 41.0082,
-      longitude: 28.9784,
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '09:00',
-      closes: '21:00',
-    },
-    priceRange: '€€€',
-    currenciesAccepted: 'EUR, USD, GBP',
-    paymentAccepted: 'Bank Transfer, Credit Card',
-    medicalSpecialty: [
-      'PlasticSurgery',
-      'Dentistry',
-      'Dermatology',
-      'Oncology',
-      'Transplantation',
-    ],
-    aggregateRating: AGGREGATE_RATING,
-    sameAs: [
-      'https://www.instagram.com/nodenscare',
-      'https://www.facebook.com/nodenscare',
-      'https://www.linkedin.com/company/nodenscare',
-      'https://www.youtube.com/@nodenscare',
-      'https://www.tiktok.com/@nodenscare',
-    ],
-  };
-}
-
-function websiteSchema() {
-  return {
-    '@type': 'WebSite',
-    '@id': `${BASE_URL}/#website`,
-    url: BASE_URL,
-    name: 'NodensCare',
-    description: 'Elite medical consultancy in Istanbul, Turkey. Hair transplant, dental, plastic surgery & complex treatments.',
-    publisher: { '@id': ORGANIZATION_ID },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${BASE_URL}/?s={search_term_string}` },
-      'query-input': 'required name=search_term_string',
-    },
-    inLanguage: ['en', 'fr', 'ar', 'es'],
-  };
-}
-
-function faqSchema(items) {
-  return {
-    '@type': 'FAQPage',
-    mainEntity: items.map(({ q, a }) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  };
-}
-
-function medicalProcedures() {
-  const procedures = [
-    { name: 'Hair Transplant Istanbul', type: 'SurgicalProcedure', bodyLocation: 'Scalp', price: '1500', currency: 'EUR', preparation: 'Remote clinical assessment, blood tests, candidacy verification' },
-    { name: 'FUE Sapphire Hair Transplant', type: 'SurgicalProcedure', bodyLocation: 'Scalp', price: '1500', currency: 'EUR', preparation: 'Donor area assessment, graft count estimation' },
-    { name: 'Hollywood Smile Istanbul', type: 'MedicalProcedure', bodyLocation: 'Teeth', price: '3200', currency: 'EUR', preparation: 'Digital smile design, shade selection' },
-    { name: 'Dental Implants Turkey', type: 'SurgicalProcedure', bodyLocation: 'Jaw', price: '800', currency: 'EUR', preparation: 'Panoramic X-ray, bone density assessment' },
-    { name: 'Rhinoplasty Istanbul', type: 'SurgicalProcedure', bodyLocation: 'Nose', price: '3500', currency: 'EUR', preparation: '3D digital planning, medical evaluation' },
-    { name: '360 Liposuction BBL Istanbul', type: 'SurgicalProcedure', bodyLocation: 'Abdomen, Buttocks', price: '5300', currency: 'EUR', preparation: 'BMI assessment, fat mapping, blood tests' },
-    { name: 'Facelift Istanbul', type: 'SurgicalProcedure', bodyLocation: 'Face', price: '1500', currency: 'EUR', preparation: 'Skin assessment, medical evaluation' },
-    { name: 'All-on-6 Dental Implants Turkey', type: 'SurgicalProcedure', bodyLocation: 'Full Jaw', price: '6200', currency: 'EUR', preparation: 'Full mouth X-ray, bone assessment' },
-    { name: 'Breast Augmentation Istanbul', type: 'SurgicalProcedure', bodyLocation: 'Chest', price: '3800', currency: 'EUR', preparation: 'Implant sizing, breast assessment' },
-  ];
-
-  return procedures.map((p) => ({
-    '@type': p.type,
-    name: p.name,
-    provider: { '@id': ORGANIZATION_ID },
-    location: {
-      '@type': 'Place',
-      name: 'Istanbul, Turkey',
-      address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
-    },
-    offers: {
-      '@type': 'Offer',
-      price: p.price,
-      priceCurrency: p.currency,
-      availability: 'https://schema.org/InStock',
-    },
-    bodyLocation: p.bodyLocation,
-    preparation: p.preparation,
-    followup: '10-day mandatory clinical observation, daily monitoring, Fit-to-Fly clearance',
-  }));
-}
-
-function physiciansSchema() {
-  return [
-    {
-      '@type': 'Physician',
-      name: 'Prof. Dr. Halil ERBIS',
-      jobTitle: 'Professor of Organ Transplant & General Surgery',
-      worksFor: { '@id': ORGANIZATION_ID },
-      medicalSpecialty: 'Transplantation',
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Istanbul University Faculty of Medicine' },
-    },
-    {
-      '@type': 'Physician',
-      name: 'Prof. Dr. Senem Karabulut',
-      jobTitle: 'Professor of Medical Oncology',
-      worksFor: { '@id': ORGANIZATION_ID },
-      medicalSpecialty: 'Oncology',
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Istanbul University — Cerrahpaşa' },
-    },
-    {
-      '@type': 'Physician',
-      name: 'Prof. Dr. Esra Kaytan Saglam',
-      jobTitle: 'Professor of Radiation Oncology',
-      worksFor: { '@id': ORGANIZATION_ID },
-      medicalSpecialty: 'RadiationTherapy',
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Istanbul University — İstanbul Faculty of Medicine' },
-    },
-  ];
-}
-
-function breadcrumbSchema() {
-  return {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'NodensCare', item: `${BASE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Hair Transplant Istanbul', item: `${BASE_URL}/hair-transplant` },
-      { '@type': 'ListItem', position: 3, name: 'Dental Treatments Turkey', item: `${BASE_URL}/dental` },
-      { '@type': 'ListItem', position: 4, name: 'Plastic Surgery Istanbul', item: `${BASE_URL}/plastic-surgery` },
-    ],
-  };
-}
-
-// ── Component ────────────────────────────────────────────────────────────────
-
+/** Homepage: who NodensCare is. No ratings here: Google bans a business marking up its own reviews. */
 export default function SEO() {
   const { lang, t } = useLanguage();
 
-  const graphSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      medicalOrganizationSchema(t),
-      websiteSchema(),
-      faqSchema(t.faq.items),
-      breadcrumbSchema(),
-      ...medicalProcedures(),
-      ...physiciansSchema(),
-    ],
-  };
-
-  // Language is client-side only — one URL per page (no /fr/ or ?lang= paths).
-  const canonicalUrl = canonicalFor('/');
-
   return (
-    <Helmet>
-      {/* Primary */}
-      <html lang={t.lang} dir={t.dir} />
-      <title>{t.meta.title}</title>
-      <meta name="description" content={t.meta.description} />
-      <meta name="keywords" content={t.meta.keywords} />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-      <meta name="author" content="NodensCare" />
-      <link rel="canonical" href={canonicalUrl} />
-      <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
-
-      {/* Open Graph */}
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:title" content={t.meta.ogTitle} />
-      <meta property="og:description" content={t.meta.ogDescription} />
-      <meta property="og:image" content={LOGO} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:site_name" content="NodensCare" />
-      <meta property="og:locale" content={lang === 'ar' ? 'ar_TR' : lang === 'fr' ? 'fr_FR' : lang === 'es' ? 'es_ES' : 'en_US'} />
-
-      {/* Twitter Card */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@nodenscare" />
-      <meta name="twitter:title" content={t.meta.ogTitle} />
-      <meta name="twitter:description" content={t.meta.ogDescription} />
-      <meta name="twitter:image" content={LOGO} />
-
-      {/* GEO meta tags */}
-      <meta name="geo.region" content="TR-34" />
-      <meta name="geo.placename" content="Istanbul" />
-      <meta name="geo.position" content="41.0082;28.9784" />
-      <meta name="ICBM" content="41.0082, 28.9784" />
-
-      {/* Medical / Health */}
-      <meta name="medical.specialty" content="Plastic Surgery, Hair Transplant, Dental, Oncology, Transplant" />
-      <meta name="medical.accreditation" content="JCI (Joint Commission International)" />
-
-      {/* Verification placeholders */}
-      {/* Add google-site-verification meta when Search Console is configured */}
-
-      {/* Performance hints — fonts & CDN preconnect live in index.html */}
-
-      {/* Schema.org JSON-LD — single @graph (no orphan Review entities) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(graphSchema) }}
+    <>
+      <PageMeta title={t.meta.title} description={t.meta.description} path="/" />
+      <JsonLd
+        graph={[
+          {
+            '@type': 'MedicalOrganization',
+            '@id': ORGANIZATION_ID,
+            name: 'NodensCare',
+            alternateName: ['Nodens Care', 'نودنزكير'],
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/apple-touch-icon.png`,
+            description: t.meta.description,
+            telephone: '+905546745516',
+            email: 'info@nodenscare.com',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'Karat 34, Yenibosna Merkez, Kat 11',
+              addressLocality: 'Bahçelievler',
+              addressRegion: 'İstanbul',
+              postalCode: '34100',
+              addressCountry: 'TR',
+            },
+            contactPoint: {
+              '@type': 'ContactPoint',
+              contactType: 'customer service',
+              telephone: '+905546745516',
+              url: SOCIAL_URLS.whatsapp,
+              availableLanguage: LANGS,
+            },
+            sameAs: ['instagram', 'facebook', 'linkedin', 'youtube', 'tiktok'].map((k) => SOCIAL_URLS[k]),
+          },
+          {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            url: absoluteUrl(lang, '/'),
+            name: 'NodensCare',
+            publisher: { '@id': ORGANIZATION_ID },
+            inLanguage: lang,
+          },
+        ]}
       />
-    </Helmet>
+    </>
   );
 }

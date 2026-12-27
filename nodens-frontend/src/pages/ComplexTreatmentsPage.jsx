@@ -1,4 +1,5 @@
 import PageMeta from '../components/PageMeta';
+import { ServiceSchema } from '../components/StructuredData';
 import { Link } from 'react-router-dom';
 import { AlertCircle, CheckCircle, ArrowRight, Shield, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -25,6 +26,7 @@ export default function ComplexTreatmentsPage() {
   return (
     <>
       <PageMeta title={p.metaTitle} description={p.metaDescription} />
+      <ServiceSchema page={p} path="/complex-treatments" items={c.treatments} />
 
       <ProcedurePageHero pageKey="complex" image={siteImages.complex}>
         <div className="flex flex-wrap gap-4">

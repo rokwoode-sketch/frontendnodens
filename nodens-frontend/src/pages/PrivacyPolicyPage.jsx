@@ -10,6 +10,7 @@ export default function PrivacyPolicyPage() {
       <PageMeta
         title="Privacy Policy | NodensCare Istanbul"
         description="How NodensCare handles your WhatsApp messages, health information and photos when you enquire about treatment in Istanbul."
+        englishOnly
       />
 
       <PageHeader

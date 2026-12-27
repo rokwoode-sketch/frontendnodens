@@ -115,33 +115,9 @@
 /post/why-istanbul-has-become-the-global-capital-of-health-tourism /blog  301
 /post/*                             /blog  301
 
-# Old language-prefixed paths (Wix /ar/...) — no path-based i18n on new site
-/ar/about-us                        /about  301
-/ar/facelift                        /plastic-surgery  301
-/ar/blepharoplasty                  /plastic-surgery  301
-/ar/breast-reduction                /plastic-surgery  301
-/ar/zirconium-crowns                /dental  301
-/ar/prp-mesotherapy                 /hair-transplant  301
-/ar/post/*                          /blog  301
-/ar/*                               /  301
-/fr/*                               /  301
-/es/*                               /  301
-
-# ── Current SPA routes ───────────────────────────────────────────────────────
-/about                    /   200
-/hair-transplant          /   200
-/dental                   /   200
-/plastic-surgery          /   200
-/complex-treatments       /   200
-/packages                 /   200
-/doctors                  /   200
-/doctors/*                /   200
-/results                  /   200
-/faq                      /   200
-/contact                  /   200
-/privacy-policy           /   200
-/blog                     /   200
-/blog/*                   /   200
+# Old Wix links under /ar /fr /es: scripts/prerender.mjs adds a copy of the rules
+# above for each language. Every current page is a real HTML file, so it needs no
+# rule here, and Cloudflare Pages serves 404.html for everything else.
 
 # Trailing-slash cleanup for main pages
 /about/                   /about        301
@@ -156,6 +132,3 @@
 /contact/                 /contact      301
 /privacy-policy/          /privacy-policy 301
 /blog/                    /blog         301
-
-# Spam, junk, and unknown legacy paths → real 404
-/*                        /404.html     404

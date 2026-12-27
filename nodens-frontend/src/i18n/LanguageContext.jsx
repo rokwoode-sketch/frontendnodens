@@ -1,56 +1,30 @@
-import { createContext, useContext, useState, useEffect } from 'react';
-
-const langLoaders = {
-  en: () => import('./en'),
-  fr: () => import('./fr'),
-  ar: () => import('./ar'),
-  es: () => import('./es'),
-};
+import { createContext, useContext, useEffect } from 'react';
+import { LANGS, localizedPath, stripLang } from './locale';
 
 const LanguageContext = createContext(null);
 
-function detectInitialLang() {
-  const saved = localStorage.getItem('nc_lang');
-  if (saved && langLoaders[saved]) return saved;
-  const browser = navigator.language?.slice(0, 2).toLowerCase();
-  if (langLoaders[browser]) return browser;
-  return 'en';
-}
-
-export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(detectInitialLang);
-  const [t, setT] = useState(null);
-
+/** The language comes from the URL, so every language can be indexed and shared. */
+export function LanguageProvider({ lang, t, children }) {
   useEffect(() => {
-    let cancelled = false;
-    langLoaders[lang]().then((mod) => {
-      if (!cancelled) setT(mod.default);
-    });
-    return () => { cancelled = true; };
-  }, [lang]);
-
-  useEffect(() => {
-    if (!t) return;
-    localStorage.setItem('nc_lang', lang);
     document.documentElement.lang = t.lang;
     document.documentElement.dir = t.dir;
-    if (t.dir === 'rtl') {
-      document.body.classList.add('rtl');
-    } else {
-      document.body.classList.remove('rtl');
-    }
-  }, [lang, t]);
+    document.body.classList.toggle('rtl', t.dir === 'rtl');
+  }, [t]);
 
   const changeLanguage = (code) => {
-    if (langLoaders[code]) setLang(code);
+    if (!LANGS.includes(code)) return;
+    try {
+      localStorage.setItem('nc_lang', code);
+    } catch {
+      // storage can be blocked; the URL still carries the language
+    }
+    if (code === lang) return;
+    const { pathname, hash } = window.location;
+    window.location.assign(localizedPath(code, stripLang(pathname)) + hash);
   };
 
-  if (!t) {
-    return <div className="min-h-screen bg-navy-950" aria-busy="true" />;
-  }
-
   return (
-    <LanguageContext.Provider value={{ lang, t, changeLanguage, languages: Object.keys(langLoaders) }}>
+    <LanguageContext.Provider value={{ lang, t, changeLanguage, languages: LANGS }}>
       {children}
     </LanguageContext.Provider>
   );
